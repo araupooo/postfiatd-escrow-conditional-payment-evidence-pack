@@ -1,0 +1,89 @@
+$ git clone <staged pack> && cd evidence/2026-12-20-escrow-conditional
+$ python3 harness/model.py
+HARNESS PASS: all cases passed
+{
+  "cases": [
+    {
+      "actual": [
+        "wrong-fulfillment-rejected",
+        "finished"
+      ],
+      "case": "wrong_fulfillment",
+      "expected": [
+        "wrong-fulfillment-rejected",
+        "finished"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "duplicate-finish-rejected"
+      ],
+      "case": "duplicate_finish",
+      "expected": [
+        "duplicate-finish-rejected"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "cancel-too-early",
+        "cancelled"
+      ],
+      "case": "expired_escrow_cancel",
+      "expected": [
+        "cancel-too-early",
+        "cancelled"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temBAD_EXPIRATION",
+        "temBAD_EXPIRATION",
+        "created"
+      ],
+      "case": "expiry_validation",
+      "expected": [
+        "temBAD_EXPIRATION",
+        "temBAD_EXPIRATION",
+        "created"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "insufficient-reserve",
+        "ok"
+      ],
+      "case": "insufficient_reserve",
+      "expected": [
+        "insufficient-reserve",
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "case": "amendment_blocked",
+      "expected": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+CLEAN CLONE PASS (local staged clone; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
